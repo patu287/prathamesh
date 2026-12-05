@@ -1,0 +1,667 @@
+<!doctype html>
+<html lang="en" data-hero-mode="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#14321f" />
+    <title>Stand By Coffee — 3D Interactive Drink Showcase · Bandra West &amp; Worli</title>
+    <meta
+      name="description"
+      content="Explore Stand By Coffee Mumbai in interactive 3D — drag to spin our Coconut Matcha Cloud, House Cold Coffee, Chikmagalur SLN 9 Latte, Bom Bon & Nitro Can. Pali Hill, Bandra West & Kakad Estate, Worli. 7:30 AM – 1:00 AM."
+    />
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800;900&family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
+    <!-- Floating Cream Pill Header (faithful to Mockup 02) -->
+    <header class="site-header" id="siteHeader">
+      <div class="header-shell">
+        <a href="#home" class="brand-link" aria-label="Stand By Coffee Home">
+          <img
+            src="./images/logo-transparent.png"
+            alt="Stand By Coffee"
+            class="brand-logo"
+            width="668"
+            height="212"
+          />
+        </a>
+
+        <nav class="primary-nav" aria-label="Primary navigation">
+          <a href="#home" class="is-current">Home</a>
+          <a href="#flavours">Flavours</a>
+          <a href="#craft">Craft</a>
+          <a href="#menu">Menu</a>
+          <a href="#outlets">Outlets</a>
+        </nav>
+
+        <div class="header-actions">
+          <span class="live-chip" id="liveStatusChip" title="Live Mumbai IST opening status">
+            <span class="live-dot" aria-hidden="true"></span>
+            <span id="liveStatusText">Open · IST</span>
+          </span>
+
+          <button
+            type="button"
+            class="order-pill-btn"
+            id="openTrayBtn"
+            aria-haspopup="dialog"
+            aria-controls="trayDialog"
+          >
+            <span>My Table</span>
+            <span class="tray-badge" id="trayCount" aria-live="polite">0</span>
+          </button>
+
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="openMobileNavBtn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="mobileNavDialog"
+          >
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="4" y1="7" x2="20" y2="7" />
+              <line x1="4" y1="12" x2="20" y2="12" />
+              <line x1="4" y1="17" x2="20" y2="17" />
+            </svg>
+          </button>
+        </div>
+      </div>
+      <div class="scroll-track" aria-hidden="true"><div class="scroll-fill" id="scrollFill"></div></div>
+    </header>
+
+    <main id="main">
+      <!-- ====================================================================
+           01. FULL-SCREEN INTERACTIVE 3D DRINK SLIDER (Mockup 02 Stage)
+           ==================================================================== -->
+      <section class="hero-stage" id="home" aria-label="Interactive 3D Drink Showcase">
+        <!-- Dynamic radial color-wash backdrop & expanding transition wave -->
+        <div class="hero-bg" id="heroBg" aria-hidden="true"></div>
+        <div class="hero-wave" id="heroWave" aria-hidden="true"></div>
+        <div class="hero-halo" id="heroHalo" aria-hidden="true"></div>
+        <div class="hero-vignette" aria-hidden="true"></div>
+        <div class="hero-grain" aria-hidden="true"></div>
+
+        <!-- Subtle floating top metadata bar -->
+        <div class="hero-meta-bar">
+          <div class="hero-kicker-wrap">
+            <span class="hero-index" id="heroSlideIndex">01 / 05</span>
+            <span class="hero-kicker-dot" aria-hidden="true">·</span>
+            <span class="hero-kicker" id="heroKicker">ICED CEREMONIAL · SIGNATURE</span>
+          </div>
+          <span class="hero-clock" id="mumbaiClock">MUMBAI IST · --:--</span>
+        </div>
+
+        <!-- Colossal condensed typography layered BEHIND the 3D cup & splashes -->
+        <div class="hero-word-layer" aria-hidden="true">
+          <div class="hero-bg-word" id="heroBgWord">MATCHA CLOUD</div>
+        </div>
+        <h1 class="sr-only" id="heroSrHeading">Stand By Coffee — Coconut Matcha Cloud</h1>
+
+        <!-- Soft ground reflection glow beneath levitating 3D drink -->
+        <div class="hero-floor-shadow" aria-hidden="true"></div>
+
+        <!-- Transparent WebGL Three.js 3D Stage -->
+        <canvas
+          id="drinkCanvas"
+          class="drink-canvas"
+          role="img"
+          aria-label="Interactive 3D drink vessel — drag horizontally or vertically to rotate 360 degrees, double-tap to pop ingredients"
+        ></canvas>
+
+        <!-- Graceful fallback if WebGL is unavailable -->
+        <div class="hero-fallback hidden" id="heroFallback">
+          <img id="heroFallbackImg" src="./images/art-matcha-pour.jpg" alt="Stand By Coffee signature drink" />
+        </div>
+
+        <!-- Left / Right Concentric Glass Ripple Arrows -->
+        <button
+          type="button"
+          class="stage-arrow is-prev"
+          id="prevDrinkBtn"
+          aria-label="Previous 3D drink"
+        >
+          <span class="arrow-ring r1" aria-hidden="true"></span>
+          <span class="arrow-ring r2" aria-hidden="true"></span>
+          <span class="arrow-pulse" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M15.4 5.4L8.8 12l6.6 6.6V5.4z" />
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="stage-arrow is-next"
+          id="nextDrinkBtn"
+          aria-label="Next 3D drink"
+        >
+          <span class="arrow-ring r1" aria-hidden="true"></span>
+          <span class="arrow-ring r2" aria-hidden="true"></span>
+          <span class="arrow-pulse" aria-hidden="true"></span>
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true">
+            <path d="M8.6 5.4L15.2 12l-6.6 6.6V5.4z" />
+          </svg>
+        </button>
+
+        <!-- Bottom-Left Interactive 3D Controls & Angle Readout -->
+        <div class="hero-controls-card" aria-label="3D orbit controls">
+          <div class="orbit-row">
+            <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+              <path d="M21 12a9 9 0 0 1-9 9m9-9a9 9 0 0 0-9-9m9 9H3m9 9a9 9 0 0 1-9-9m9 9c1.66 0 3-4.03 3-9s-1.34-9-3-9m0 18c-1.66 0-3-4.03-3-9s1.34-9 3-9" />
+            </svg>
+            <span class="orbit-hint">DRAG 360°</span>
+            <span class="orbit-deg" id="angleReadout">000°</span>
+          </div>
+          <p class="hero-tagline" id="heroTagline">
+            Whisked ceremonial-grade emerald matcha whipped over chilled tender coconut water &amp; oat milk.
+          </p>
+          <div class="orbit-btn-row">
+            <button type="button" class="micro-glass-btn" id="burstBtn">
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+                <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83" />
+              </svg>
+              Pop Splash
+            </button>
+            <button type="button" class="micro-glass-btn" id="resetOrbitBtn">
+              Reset
+            </button>
+          </div>
+        </div>
+
+        <!-- Bottom-Right Frosted Glass Taste Meter Card (Mockup 02 Signature) -->
+        <aside class="taste-card" id="tasteCard" aria-label="Active drink tasting balance">
+          <div class="taste-card-head">
+            <div>
+              <span class="taste-size" id="tasteSize">350 ml · Iced</span>
+              <h2 class="taste-title" id="tasteTitle">Coconut Matcha Cloud</h2>
+            </div>
+            <span class="taste-price" id="tastePrice">₹340<small>*</small></span>
+          </div>
+
+          <div class="taste-meters" id="tasteMeters">
+            <!-- Hydrated by JS -->
+          </div>
+
+          <button type="button" class="taste-add-btn" id="heroAddBtn">
+            + ADD TO TABLE
+          </button>
+        </aside>
+
+        <!-- Bottom-Center 5-Drink Pill Dock + Scroll Step Cue -->
+        <div class="drink-dock-wrap">
+          <div class="drink-dock" id="drinkDock" role="tablist" aria-label="Select 3D signature drink">
+            <!-- Hydrated by JS -->
+          </div>
+          <button
+            type="button"
+            class="hero-scroll-cue"
+            id="heroScrollCue"
+            aria-label="Scroll to next drink or explore the website"
+          >
+            <span class="scroll-pips" id="heroScrollPips" aria-hidden="true">
+              <span class="scroll-pip is-active"></span>
+              <span class="scroll-pip"></span>
+              <span class="scroll-pip"></span>
+              <span class="scroll-pip"></span>
+              <span class="scroll-pip"></span>
+            </span>
+            <span class="scroll-cue-label" id="heroScrollLabel">SCROLL · NEXT DRINK (1 / 4)</span>
+            <svg class="scroll-cue-chevron" viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M6 9l6 6 6-6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           02. BACKLIT COUNTER LIGHTBOX TICKER
+           ==================================================================== -->
+      <section class="lightbox-strip" aria-label="Cafe counter specialties">
+        <div class="lightbox-marquee" id="lightboxMarquee">
+          <div class="lightbox-track">
+            <span>GELATO + COOKIES</span><span class="sep">|</span>
+            <strong>STAND BY COFFEE</strong><span class="sep">|</span>
+            <span>SOURDOUGH, HOKKAIDO SANDWICHES</span><span class="sep">|</span>
+            <span>CHIKMAGALUR SLN 9</span><span class="sep">|</span>
+            <span>BANDRA WEST &amp; WORLI · 07:30 – 01:00</span><span class="sep">|</span>
+            <span>GELATO + COOKIES</span><span class="sep">|</span>
+            <strong>STAND BY COFFEE</strong><span class="sep">|</span>
+            <span>SOURDOUGH, HOKKAIDO SANDWICHES</span><span class="sep">|</span>
+            <span>CHIKMAGALUR SLN 9</span><span class="sep">|</span>
+            <span>BANDRA WEST &amp; WORLI · 07:30 – 01:00</span><span class="sep">|</span>
+          </div>
+          <div class="lightbox-track" aria-hidden="true">
+            <span>GELATO + COOKIES</span><span class="sep">|</span>
+            <strong>STAND BY COFFEE</strong><span class="sep">|</span>
+            <span>SOURDOUGH, HOKKAIDO SANDWICHES</span><span class="sep">|</span>
+            <span>CHIKMAGALUR SLN 9</span><span class="sep">|</span>
+            <span>BANDRA WEST &amp; WORLI · 07:30 – 01:00</span><span class="sep">|</span>
+            <span>GELATO + COOKIES</span><span class="sep">|</span>
+            <strong>STAND BY COFFEE</strong><span class="sep">|</span>
+            <span>SOURDOUGH, HOKKAIDO SANDWICHES</span><span class="sep">|</span>
+            <span>CHIKMAGALUR SLN 9</span><span class="sep">|</span>
+            <span>BANDRA WEST &amp; WORLI · 07:30 – 01:00</span><span class="sep">|</span>
+          </div>
+        </div>
+        <button
+          type="button"
+          class="marquee-toggle"
+          id="marqueeToggle"
+          aria-pressed="false"
+          aria-label="Pause specialties marquee"
+        >
+          <svg class="icon-pause" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <rect x="6" y="5" width="4" height="14" rx="1" />
+            <rect x="14" y="5" width="4" height="14" rx="1" />
+          </svg>
+          <svg class="icon-play" viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M7 5l12 7-12 7V5z" />
+          </svg>
+        </button>
+      </section>
+
+      <!-- ====================================================================
+           03. THE 5 SIGNATURE FLAVOURS (3D Perspective Tilt Deck)
+           ==================================================================== -->
+      <section class="section flavours-section" id="flavours">
+        <div class="container">
+          <div class="section-head reveal-up">
+            <div>
+              <span class="eyebrow">01 · SIGNATURE LINEUP</span>
+              <h2 class="section-title">Five pours built to <em>spin</em> &amp; sip.</h2>
+            </div>
+            <p class="section-lead">
+              Click any flavour card to whip its 3D vessel straight onto the hero stage above — or add it directly to your table note.
+            </p>
+          </div>
+
+          <div class="flavour-grid" id="flavourGrid">
+            <!-- Hydrated by JS -->
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           04. CHIKMAGALUR SLN 9 BEAN PASSPORT + REMOTE WORK GUIDE
+           ==================================================================== -->
+      <section class="section craft-section" id="craft">
+        <div class="container">
+          <div class="craft-grid">
+            <!-- 3D Tilt Origin Passport -->
+            <div class="passport-stage reveal-up">
+              <article class="passport-card" id="passportCard">
+                <div class="passport-glare" aria-hidden="true"></div>
+                <div class="passport-top">
+                  <span class="mono-pill">HOUSE BLEND · LOT SLN-9</span>
+                  <span class="mono-code">4,200 FT ASL</span>
+                </div>
+                <div class="passport-art-wrap">
+                  <img
+                    src="./images/art-chikmagalur.jpg"
+                    alt="Editorial botanical artwork of Chikmagalur coffee cherries and mist-covered estate slopes"
+                    loading="lazy"
+                    width="900"
+                    height="600"
+                  />
+                </div>
+                <h3 class="passport-title">Chikmagalur Estate</h3>
+                <p class="passport-sub">100% Single-Estate Arabica · Medium-Dark Small Batch</p>
+                <dl class="passport-specs">
+                  <div>
+                    <dt>VARIETAL</dt>
+                    <dd>Selection 9 (SLN 9)</dd>
+                  </div>
+                  <div>
+                    <dt>PROCESS</dt>
+                    <dd>Yeast Macerated / Honey</dd>
+                  </div>
+                  <div>
+                    <dt>CUP PROFILE</dt>
+                    <dd>Dark Cocoa · Roasted Nut</dd>
+                  </div>
+                  <div>
+                    <dt>SERVED AT</dt>
+                    <dd>Bandra West &amp; Worli</dd>
+                  </div>
+                </dl>
+              </article>
+            </div>
+
+            <!-- Compact Brew Specs + Remote Work Guide -->
+            <div class="craft-copy reveal-up">
+              <span class="eyebrow">02 · ESTATE CRAFT &amp; MANUAL BAR</span>
+              <h2 class="section-title">One honest estate bean, <em>four</em> dialed-in pulls.</h2>
+              <p class="section-lead">
+                Every espresso, iced cold coffee, and nitro can starts with our honey sun-dried Chikmagalur SLN 9 roast — brewed calmly from 7:30 AM through late night.
+              </p>
+
+              <div class="brew-tabs" id="brewTabs" role="tablist" aria-label="Brew methods"></div>
+
+              <div class="brew-spec-card" id="brewSpecCard">
+                <div class="brew-metrics">
+                  <div>
+                    <span class="metric-label">RATIO</span>
+                    <strong id="brewRatio">1 : 2</strong>
+                  </div>
+                  <div>
+                    <span class="metric-label">TEMP</span>
+                    <strong id="brewTemp">93°C</strong>
+                  </div>
+                  <div>
+                    <span class="metric-label">TIME</span>
+                    <strong id="brewTime">28 sec</strong>
+                  </div>
+                  <div>
+                    <span class="metric-label">BODY</span>
+                    <strong id="brewBody">Syrupy</strong>
+                  </div>
+                </div>
+                <p class="brew-notes" id="brewNotes">
+                  Sweet dark chocolate, toasted hazelnut &amp; thick tiger-stripe crema — the backbone of every latte &amp; cold coffee.
+                </p>
+              </div>
+
+              <div class="work-strip" id="workStrip" aria-label="Remote work highlights"></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           05. ALL-DAY MENU (34 Items · Real Dedicated Photos Only)
+           ==================================================================== -->
+      <section class="section menu-section" id="menu">
+        <div class="container">
+          <div class="section-head reveal-up">
+            <div>
+              <span class="eyebrow">03 · ALL-DAY KITCHEN &amp; BAR</span>
+              <h2 class="section-title">Drinks, sourdough, eggs &amp; <em>midnight</em> bakes.</h2>
+            </div>
+            <div class="delivery-quick">
+              <span class="mono-label">ORDER DELIVERY:</span>
+              <a
+                href="https://www.zomato.com/mumbai/stand-by-coffee-pali-hill-bandra-west"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-sm"
+              >Zomato ↗</a>
+              <a
+                href="https://www.swiggy.com/search?query=Stand+By+Coffee+Mumbai"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-outline-sm"
+              >Swiggy ↗</a>
+            </div>
+          </div>
+
+          <div class="price-banner reveal-up" role="note">
+            <strong>*Sample pricing notice:</strong> Shown <code>₹</code> figures are editable Mumbai specialty-café estimates stored in <code>src/data/cafeData.js</code>. Check District / Zomato or call the outlet for live counter rates.
+          </div>
+
+          <div class="menu-toolbar">
+            <div class="menu-tabs" id="menuTabs" role="tablist" aria-label="Menu categories"></div>
+            <div class="menu-search-wrap">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="7" />
+                <line x1="20" y1="20" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="search"
+                id="menuSearch"
+                class="menu-search"
+                placeholder="Search matcha, avo toast, tiramisu..."
+                aria-label="Search menu items"
+              />
+            </div>
+          </div>
+
+          <div class="menu-filter-row">
+            <div class="menu-filters" id="menuFilters" role="group" aria-label="Dietary and mood filters">
+              <button type="button" class="filter-pill is-active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter-pill" data-filter="signature" aria-pressed="false">Signature</button>
+              <button type="button" class="filter-pill" data-filter="veg" aria-pressed="false">Veg</button>
+              <button type="button" class="filter-pill" data-filter="egg" aria-pressed="false">Contains Egg</button>
+              <button type="button" class="filter-pill" data-filter="vegan" aria-pressed="false">Vegan Opt.</button>
+              <button type="button" class="filter-pill" data-filter="night" aria-pressed="false">Late Night</button>
+            </div>
+            <div class="menu-count-wrap">
+              <span class="mono-label" id="menuCountLabel">Showing 35 items</span>
+              <button type="button" class="text-btn hidden" id="resetMenuBtn">Reset</button>
+            </div>
+          </div>
+
+          <div class="menu-grid" id="menuGrid"></div>
+
+          <div class="menu-empty hidden" id="menuEmpty">
+            <p>No menu items match that filter or search.</p>
+            <button type="button" class="btn-solid-sm" id="emptyResetBtn">Show all items</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           06. BANDRA WEST & WORLI OUTLETS
+           ==================================================================== -->
+      <section class="section outlets-section" id="outlets">
+        <div class="container">
+          <div class="section-head reveal-up">
+            <div>
+              <span class="eyebrow">04 · VISIT US IN MUMBAI</span>
+              <h2 class="section-title">Two calm corners, <em>open</em> late.</h2>
+            </div>
+            <div class="outlet-switcher" id="outletSwitcher" role="tablist" aria-label="Select Mumbai outlet">
+              <button type="button" class="outlet-tab is-active" role="tab" aria-selected="true" data-outlet="bandra">
+                Bandra West · 4.7★
+              </button>
+              <button type="button" class="outlet-tab" role="tab" aria-selected="false" data-outlet="worli">
+                Worli · 4.1★
+              </button>
+            </div>
+          </div>
+
+          <div class="outlet-grid reveal-up">
+            <div class="outlet-media">
+              <figure class="outlet-main-frame">
+                <img
+                  id="outletMainImg"
+                  src="./images/outdoor.webp"
+                  alt="Pali Hill Bandra outdoor striped awning patio"
+                  loading="lazy"
+                />
+                <figcaption id="outletPhotoLabel">28th Road Patio</figcaption>
+              </figure>
+              <div class="outlet-thumbs" id="outletThumbs"></div>
+            </div>
+
+            <div class="outlet-info" id="outletInfo"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ====================================================================
+           07. REAL TABLETOP SNAPSHOTS & RECEIPT REVIEWS
+           ==================================================================== -->
+      <section class="section community-section" aria-label="Guest snapshots and reviews">
+        <div class="container">
+          <div class="section-head reveal-up">
+            <div>
+              <span class="eyebrow">05 · STRAIGHT FROM OUR TABLES</span>
+              <h2 class="section-title">No stock food — just <em>real</em> plates.</h2>
+            </div>
+            <a
+              href="https://www.instagram.com/standbycoffee__/"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-outline-sm"
+            >@standbycoffee__ ↗</a>
+          </div>
+
+          <div class="photo-strip reveal-up" id="photoStrip"></div>
+          <div class="reviews-row" id="reviewsRow"></div>
+        </div>
+      </section>
+    </main>
+
+    <!-- ======================================================================
+         FOOTER
+         ====================================================================== -->
+    <footer class="site-footer">
+      <div class="container">
+        <div class="footer-grid">
+          <div class="footer-brand">
+            <img
+              src="./images/logo-transparent.png"
+              alt="Stand By Coffee"
+              class="footer-logo"
+              width="668"
+              height="212"
+            />
+            <p class="footer-tagline">Your neighbourhood fix in Pali Hill, Bandra West &amp; Kakad Estate, Worli.</p>
+          </div>
+          <div class="footer-col">
+            <h3>Explore</h3>
+            <a href="#home">3D Drink Stage</a>
+            <a href="#flavours">5 Signature Pours</a>
+            <a href="#craft">Chikmagalur SLN 9</a>
+            <a href="#menu">All-Day Menu</a>
+            <a href="#outlets">Mumbai Outlets</a>
+          </div>
+          <div class="footer-col">
+            <h3>Bandra &amp; Worli</h3>
+            <a href="tel:+919082534827">Bandra: +91 90825 34827</a>
+            <a href="tel:+919137068852">Worli: +91 91370 68852</a>
+            <a href="https://www.instagram.com/standbycoffee__/" target="_blank" rel="noopener noreferrer">Instagram @standbycoffee__</a>
+            <a href="https://www.zomato.com/mumbai/stand-by-coffee-pali-hill-bandra-west" target="_blank" rel="noopener noreferrer">Order on Zomato ↗</a>
+            <a href="https://www.swiggy.com/search?query=Stand+By+Coffee+Mumbai" target="_blank" rel="noopener noreferrer">Order on Swiggy ↗</a>
+          </div>
+        </div>
+        <div class="footer-bottom">
+          <span>Stand By Coffee · Mumbai · 3D Interactive Showcase</span>
+          <span>*Sample ₹ prices editable in <code>src/data/cafeData.js</code> · Confirm Worli closing time (11:59 PM EazyDiner vs 1:00 AM IG) &amp; unconfirmed Juhu mention before launch.</span>
+        </div>
+      </div>
+    </footer>
+
+    <!-- ======================================================================
+         MY TABLE ORDER-NOTE DRAWER (<dialog>) w/ WHATSAPP + COPY + CALL
+         ====================================================================== -->
+    <dialog id="trayDialog" class="drawer-dialog" aria-labelledby="trayTitle">
+      <div class="drawer-shell">
+        <div class="drawer-head">
+          <div>
+            <span class="eyebrow">VISIT LIST / ORDER NOTE</span>
+            <h2 id="trayTitle">My Table</h2>
+          </div>
+          <button type="button" class="icon-btn" data-close-dialog aria-label="Close My Table drawer">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+
+        <div class="drawer-outlet-bar" role="group" aria-label="Choose outlet for your note">
+          <button type="button" class="drawer-outlet-btn is-active" data-tray-outlet="bandra" aria-pressed="true">Bandra West</button>
+          <button type="button" class="drawer-outlet-btn" data-tray-outlet="worli" aria-pressed="false">Worli</button>
+        </div>
+
+        <div class="drawer-body" id="trayItems"></div>
+
+        <div class="drawer-foot">
+          <div class="drawer-total-row">
+            <span>Est. sample total*</span>
+            <strong id="trayTotal">₹0</strong>
+          </div>
+          <p class="drawer-disclaimer">*Not an online payment checkout — send your list via WhatsApp, call the café, or order on Zomato/Swiggy.</p>
+
+          <a
+            id="whatsappOrderBtn"
+            href="https://wa.me/919082534827"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-whatsapp"
+          >Send Note on WhatsApp ↗</a>
+
+          <div class="drawer-sub-actions">
+            <button type="button" class="btn-outline-sm" id="copyOrderBtn">Copy Note</button>
+            <a id="callOutletBtn" href="tel:+919082534827" class="btn-outline-sm">Call Bandra West</a>
+          </div>
+          <button type="button" class="text-btn hidden" id="clearTrayBtn" style="margin-inline:auto">Clear shortlist</button>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ======================================================================
+         PHOTO & DISH LIGHTBOX (<dialog>)
+         ====================================================================== -->
+    <dialog id="lightboxDialog" class="lightbox-dialog" aria-labelledby="lbTitle">
+      <div class="lb-shell">
+        <button type="button" class="icon-btn lb-close" data-close-dialog aria-label="Close photo preview">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="6" y1="6" x2="18" y2="18" />
+            <line x1="18" y1="6" x2="6" y2="18" />
+          </svg>
+        </button>
+
+        <div class="lb-media">
+          <img id="lbImg" src="./images/table-spread.webp" alt="" />
+          <div class="lb-arrows hidden" id="lbArrows">
+            <button type="button" class="icon-btn" id="lbPrev" aria-label="Previous photo">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><polyline points="15 18 9 12 15 6" /></svg>
+            </button>
+            <button type="button" class="icon-btn" id="lbNext" aria-label="Next photo">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><polyline points="9 18 15 12 9 6" /></svg>
+            </button>
+          </div>
+        </div>
+
+        <div class="lb-body">
+          <span class="eyebrow" id="lbKicker">REAL PHOTO</span>
+          <h3 id="lbTitle">Title</h3>
+          <p id="lbDesc"></p>
+          <div class="lb-foot" id="lbFoot"></div>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- ======================================================================
+         MOBILE NAV (<dialog>)
+         ====================================================================== -->
+    <dialog id="mobileNavDialog" class="mobile-nav-dialog" aria-label="Mobile navigation">
+      <div class="mobile-nav-shell">
+        <div class="mobile-nav-head">
+          <img src="./images/logo-transparent.png" alt="Stand By Coffee" class="brand-logo" width="668" height="212" />
+          <button type="button" class="icon-btn" data-close-dialog aria-label="Close navigation">
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+              <line x1="6" y1="6" x2="18" y2="18" />
+              <line x1="18" y1="6" x2="6" y2="18" />
+            </svg>
+          </button>
+        </div>
+        <nav class="mobile-nav-links">
+          <a href="#home" data-mobile-link>3D Drink Stage</a>
+          <a href="#flavours" data-mobile-link>5 Signature Flavours</a>
+          <a href="#craft" data-mobile-link>Chikmagalur SLN 9</a>
+          <a href="#menu" data-mobile-link>All-Day Menu</a>
+          <a href="#outlets" data-mobile-link>Bandra &amp; Worli Outlets</a>
+        </nav>
+        <div class="mobile-nav-foot">
+          <a href="tel:+919082534827" class="btn-outline-sm" data-mobile-link>Call Bandra</a>
+          <a href="tel:+919137068852" class="btn-outline-sm" data-mobile-link>Call Worli</a>
+        </div>
+      </div>
+    </dialog>
+
+    <!-- Live toast feedback -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <script type="module" src="./src/main.js"></script>
+  </body>
+</html>
